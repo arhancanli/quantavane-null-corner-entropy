@@ -7,11 +7,12 @@ FAIL = []
 def ok(name, cond, text=''):
     print(('ok      ' if cond else 'FAILED  ')+name+('  '+text if text else ''), flush=True)
     if not cond: FAIL.append(name)
+def sq(z): z = np.asarray(z)+0j; return np.where(z.real < 0, -1j*np.sqrt(-z), np.sqrt(z))                    # square root for Im z <= 0; on the cut the value from below, also when Im z is rounded to 0
 Y = lambda g: rho**2/2+g*(1+rho**4)/2                                    # = y X, y = rho^2 = exp(-t), X = 1/2 + g cosh t
 def theta(g): K = np.sqrt(.25-g*g); y = Y(g); return np.arccosh(.5/g)+K*(2*rho/(y+rho*np.sqrt(y))*wt).sum()   # boost angle, 0<g<1/2
-def A(g): return ((1+2*g*rho**2)/np.sqrt(Y(g))*wt).sum()-2*np.sqrt(g+.5)                                    # any g with Im g <= 0
-def J(g): return np.sqrt(g-.5+0j)*np.sqrt(g+.5+0j)
-def Om(g): y = Y(g); return J(g)*(2*rho**2/(np.sqrt(y+0j)*(y-rho**2))*wt).sum()                              # opening angle, g>1/2 or Im g<0
+def A(g): r = ((1+2*g*rho**2)/sq(Y(g))*wt).sum()-2*sq(g+.5); return r if isinstance(g, complex) else r.real                                    # any g with Im g <= 0
+def J(g): return sq(g-.5)*sq(g+.5)
+def Om(g): y = Y(g); return J(g)*(2*rho**2/(sq(y)*(y-rho**2))*wt).sum()                              # opening angle, g>1/2 or Im g<0
 def solve(f, target, lo, hi):
     s = f(lo)-target > 0
     for _ in range(200):
