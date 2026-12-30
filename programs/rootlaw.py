@@ -1,5 +1,5 @@
-"""Samples of the coefficients of Section 6 with the corner function A(w), w > -4, in floating-point arithmetic.
-Family 1 (Theorem 10): A, D on one ray, B, C on the other, V_E >= 0. Family 2 (open): all four parties on both rays, slopes of both signs.
+"""Samples of the coefficients of Section 7 with the corner function A(w), w > -4, in floating-point arithmetic.
+Both families belong to Theorem 14. Family 1: A, D on one ray, B, C on the other, V_E >= 0. Family 2: all four parties on both rays, slopes of both signs.
 x_3 = 0 exactly if the edge of BCE has no displacement on the right ray (U_0 = 0), and I(B:C|E) = 0 exactly if V_0 = 0; both cases are drawn on purpose in 30 percent of the samples."""
 import sys
 import numpy as np

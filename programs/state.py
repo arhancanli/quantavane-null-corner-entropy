@@ -1,4 +1,4 @@
-"""The quantum state of Section 7, with exact arithmetic. Every entropy is p + q log2(3) with rational p, q; signs are decided by comparing integers.
+"""The quantum state of Section 8, with exact arithmetic. Every entropy is p + q log2(3) with rational p, q; signs are decided by comparing integers.
 All instances of strong subadditivity (with subadditivity and Araki-Lieb) and of monogamy for the six purified parties A, B, C, D, E, O are checked."""
 import itertools, sys
 from collections import Counter

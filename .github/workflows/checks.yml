@@ -14,7 +14,7 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        program: [certificate, slice_scan, corner, rootlaw, state, surfaces]
+        program: [certificate, certificate_law, slice_scan, corner, spread, rootlaw, state, surfaces]
     defaults:
       run:
         shell: bash -eo pipefail {0}
