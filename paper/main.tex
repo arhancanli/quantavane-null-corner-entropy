@@ -1,0 +1,340 @@
+\documentclass[10pt]{article}
+\usepackage[a4paper,margin=2.3cm,top=2cm,bottom=2.1cm]{geometry}
+\usepackage{amsmath,amssymb,amsthm,url,booktabs,tikz}
+\newtheorem{theorem}{Theorem}\newtheorem{lemma}[theorem]{Lemma}\newtheorem{proposition}[theorem]{Proposition}
+\theoremstyle{remark}\newtheorem*{remark}{Remark}
+\newcommand{\R}{\mathbb R}\newcommand{\Z}{\mathbb Z}\newcommand{\dd}{\mathrm d}\newcommand{\Lo}{\mathsf L}\newcommand{\Ex}{\mathsf E}
+\newcommand{\Ac}{\operatorname{Ac}}\newcommand{\Area}{\operatorname{Area}}\newcommand{\dv}{\operatorname{div}}\newcommand{\arcosh}{\operatorname{arcosh}}
+\newcommand{\re}{\operatorname{Re}}\newcommand{\im}{\operatorname{Im}}\newcommand{\Ds}{\sqrt D}\newcommand{\pa}{\mathsf a}\newcommand{\pb}{\mathsf b}
+\emergencystretch=1.5em
+\title{\vspace{-14mm}Holographic entropies of regions with null corners\\ violate a static entropy inequality at every scale}
+\author{Arhan Canli\\[2pt]\small Quantavane\\\small\texttt{arhan@quantavane.com}}
+\date{\small Preprint, version 1.0, 30 December 2026}
+\begin{document}
+\maketitle
+
+\begin{abstract}
+Entropies of static holographic states obey $I(A{:}D|E)\le I(A{:}D|BE)+I(A{:}D|CE)+I(B{:}C|E)$. For regions at unequal times this fails in the vacuum dual to AdS$_4$; the known proofs use thin lenses. Here the displacements are as large as the distances: the edges are corners, with fine teeth, whose two rays are bent in different null directions. By scale invariance every factor $e$ in the distance $r$ from the corner contributes the same amount. We prove that $4G$ times the difference of the two sides, in units of the squared AdS radius, is at least $0.0287$ per unit of $\ln r$ in the limit of fine teeth, for entropies in the maximin form. The proof uses an explicit slice between two null planes; one inequality in two variables is checked with interval arithmetic. The numbers come from the known cusp function of minimal surfaces, continued to boosted corners. We prove that it is a Pick function, and that the corner function of the entropy is a positive Laplace transform in the angle, a point left open by Casini and Huerta. For corners with $A,D$ on one ray and $B,C$ on the other, the coefficients of $\ln r$ given by this function obey $\sqrt{x_E}\le\sqrt{x_1}+\sqrt{x_2}+\sqrt{x_3}$, where the $x$'s belong to $I(A{:}D|K)$ with $K=E,BE,CE,BCE$. A quantum state shows that such a law does not follow from strong subadditivity and monogamy. Whether it holds for all regions is open.
+\end{abstract}
+
+\section{Results}\label{sec:res}
+\subsection{The inequality and what is known}
+In a static holographic state the entropy of a boundary region is, to leading order in Newton's constant $G$, the area of a minimal surface divided by $4G$ \cite{RT}. These entropies obey more inequalities than general quantum states \cite{BNOSSW}. One of them is
+\begin{equation}\label{SL} I(A{:}D|E)\ \le\ I(A{:}D|BE)+I(A{:}D|CE)+I(B{:}C|E),\qquad I(X{:}Y|Z)=S(XZ)+S(YZ)-S(Z)-S(XYZ). \end{equation}
+For regions at unequal times the surface is extremal instead of minimal \cite{HRT}; by a theorem of Wall \cite{W} it can be found by a maximin construction. Inequality \eqref{SL} fails for such regions, even in the vacuum dual to AdS$_4$. This was shown in December 2026, independently and at about the same time, in \cite{C1}, by H.~Ennoura \cite{En} and by E.~Root \cite{Ro}, see also X.-X.~Ju and E.~Root \cite{JR}; \cite{C2,En} also treat other inequalities. In these papers $B$, $C$ are displaced along one null direction and $A$, $D$ along another one, the displacements are small compared with the size of the regions, and the effect is an integral over products of shears. Ennoura shows more: a scale invariant range of distances contributes a logarithm to the left side alone, so the two sides can differ by any finite factor, and with many distant copies of the lenses the four quantities in \eqref{SL} take any positive values. So neither the size of the violation nor the factor is the point of this paper. In \cite{C3} we proved that thin lenses obey a curved replacement of \eqref{SL}, inequality \eqref{root} below.
+
+The point here is a configuration in which the displacements are not small and everything can still be computed: a corner. It has no scale, so its entropy grows with the logarithm of its size, and the coefficient is a function of one variable. For static corners this function is well known \cite{DGO,HT,BM}.
+
+The folded boundary slice used below, with teeth cut along both null planes, and the limit of finer and finer alternating teeth are due to E.~Root \cite{Ro}, there for a straight edge and teeth of small depth. What we add is the corner: the depth of the teeth is proportional to the distance from one point and not small.
+
+\subsection{Regions}\label{sec:reg}
+On the boundary $\R^{1,2}$ let $u=t-x$, $v=t+x$, so that the metric is $-\dd u\,\dd v+\dd y^2$. All regions lie on the slice $t=-|x|$. It consists of a half of the null plane $v=0$ (for $x\ge0$) and a half of the null plane $u=0$ (for $x\le0$), and no two of its points have timelike separation. Let $\chi\ge0$ be a smooth function on the line with period $1$ and mean $1$ that vanishes outside $(0,\frac12)+\Z$. Let $\zeta$ be a smooth function with $0\le\zeta\le1$, $\zeta=1$ on $[0,L]$ and $\zeta=0$ outside $[-\Lambda,L+\Lambda]$, made from a fixed profile, so that $|\zeta'|\le C/\Lambda$ and $|\zeta''|\le C/\Lambda^2$. For $a,b,\delta>0$ put
+\begin{align*}
+ \beta_B(y)&=b\,y\,\zeta(\ln y)\,\chi\bigl(\tfrac{\ln y}\delta\bigr), & \beta_C(y)&=b\,y\,\zeta(\ln y)\,\chi\bigl(\tfrac{\ln y}\delta+\tfrac12\bigr)&&(y>0),\\
+ \alpha_A(y)&=a|y|\,\zeta(\ln|y|)\,\chi\bigl(\tfrac{\ln|y|}\delta\bigr),&\alpha_D(y)&=a|y|\,\zeta(\ln|y|)\,\chi\bigl(\tfrac{\ln|y|}\delta+\tfrac12\bigr)&&(y<0),
+\end{align*}
+and zero for the other sign of $y$. In the coordinates $(x,y)$ on the slice $t=-|x|$ the regions are
+\begin{gather*}
+ B=\{0<x<\tfrac12\beta_B(y)\},\quad C=\{0<x<\tfrac12\beta_C(y)\},\quad A=\{-\tfrac12\alpha_A(y)<x<0\},\quad D=\{-\tfrac12\alpha_D(y)<x<0\},\\
+ E=\{x>\tfrac12(\beta_B+\beta_C)(y)\},
+\end{gather*}
+see Figure~\ref{fig}; the purifier is the rest. If $K$ is the union of $E$ and some of $A,B,C,D$, its edge is the curve
+\begin{equation}\label{edge} (u,v)=\Bigl(-\sum_{P\in\{B,C\},\,P\not\subset K}\beta_P(y),\ 0\Bigr)\ (y>0),\qquad (u,v)=\Bigl(0,\ -\sum_{P\in\{A,D\},\,P\subset K}\alpha_P(y)\Bigr)\ (y<0).\end{equation}
+Each of these curves is smooth, and any two of its points are spacelike separated. On the average over the teeth it is a pair of rays,
+\begin{equation}\label{rays} u=-U_Ky\ (y>0),\quad v=-V_K|y|\ (y<0),\qquad U_K=b\cdot\#\{B,C\not\subset K\},\quad V_K=a\cdot\#\{A,D\subset K\}. \end{equation}
+Only the product $w_K=U_KV_K$ is invariant under boosts in the plane $(t,x)$. The unit vectors along the two rays have the scalar product $-(1+\frac12w_K)$. For $w_K>0$ the plane of the rays is timelike, and the boost angle $\vartheta$ between one ray and the continuation of the other one is given by $\cosh\vartheta=1+\frac12w_K$.
+
+\begin{figure}[t]\centering
+\begin{tikzpicture}[scale=0.62]
+\fill[gray!12] (0,-3.9) rectangle (6,3.9);
+\foreach \k in {0,1,2,3}{\pgfmathsetmacro{\y}{0.4*pow(1.75,\k)}\pgfmathsetmacro{\q}{\y*1.32}\pgfmathsetmacro{\s}{\y*1.75}\pgfmathsetmacro{\m}{(\y+\q)/2}\pgfmathsetmacro{\n}{(\q+\s)/2}\pgfmathsetmacro{\bb}{1.5*\m}\pgfmathsetmacro{\bc}{1.5*\n}\pgfmathsetmacro{\aa}{0.9*\m}\pgfmathsetmacro{\ad}{0.9*\n}
+\draw[fill=blue!35] (0,\y) .. controls (0,\m) and (\bb,\y) .. (\bb,\m) .. controls (\bb,\q) and (0,\m) .. (0,\q);
+\draw[fill=red!30] (0,\q) .. controls (0,\n) and (\bc,\q) .. (\bc,\n) .. controls (\bc,\s) and (0,\n) .. (0,\s);
+\draw[fill=green!35!black!30] (0,-\y) .. controls (0,-\m) and (-\aa,-\y) .. (-\aa,-\m) .. controls (-\aa,-\q) and (0,-\m) .. (0,-\q);
+\draw[fill=orange!45] (0,-\q) .. controls (0,-\n) and (-\ad,-\q) .. (-\ad,-\n) .. controls (-\ad,-\s) and (0,-\n) .. (0,-\s);}
+\draw[thick] (0,-3.9)--(0,3.9);\draw[->] (-4.5,0)--(6.3,0) node[right]{$x$};\draw[->] (0,3.9)--(0,4.3) node[right]{$y$};
+\node at (5.2,1.2) {$E$};\node at (-3.4,1.6) {rest};\node at (4.4,-2.9) {\small $v=0$ for $x>0$};\node at (-3.1,3.1) {\small $u=0$ for $x<0$};
+\node at (1.6,2.5) {$B$};\node at (1.9,3.25) {$C$};\node at (-0.9,-2.5) {$A$};\node at (-1.1,-3.25) {$D$};
+\end{tikzpicture}
+\caption{The slice $t=-|x|$ seen from above, with a few teeth. The teeth of $B$ and $C$ (right) lie in the null plane $v=0$, those of $A$ and $D$ (left) in the null plane $u=0$. Their size is proportional to the distance $r$ from the origin, and there are about $L/\delta$ teeth of each kind between $r=1$ and $r=e^L$.}\label{fig}
+\end{figure}
+
+\subsection{The violation}
+Areas are measured in units of the squared AdS radius, and $4G=1$ in all formulas below, so that entropies are regulated areas. We use the maximin form of the entropy, as in \cite{C1}; the definition is in Section~\ref{sec:area}.
+
+\begin{theorem}[computer-assisted]\label{T1} Let $ab=\frac{17}{10}$. For every $\varepsilon>0$ there is a $\delta_0>0$, and for every $0<\delta<\delta_0$ there are $\Lambda$ and $C$, such that for all $L\ge0$ the entropies of the regions of Section~\ref{sec:reg} obey $I(B{:}C|E)=I(A{:}D|BCE)=0$ and
+\[ I(A{:}D|E)-I(A{:}D|BE)-I(A{:}D|CE)-I(B{:}C|E)\ \ge\ (0.0287-\varepsilon)\,L-C . \]
+\end{theorem}
+
+Let $A(w)$ be the finite part of the area of the corner surface per unit of $\ln r$ (Section~\ref{sec:corner}). The proof has two parts. \emph{Upper bound} (Proposition~\ref{up}): $S(K)\le L\,A(w_K)$ up to errors that are small compared with $L$, for all products. \emph{Lower bound} (Proposition~\ref{low}): the opposite inequality up to an explicit loss, if two conditions hold for a surface that ends on the averaged corner; it need not be the extremal one. We check them for $w_K=\frac{17}5$ and an explicit surface with interval arithmetic; the loss is less than $6\cdot10^{-6}L$. This is enough: in \eqref{SL} the regions $AE$, $DE$, $ABDE$, $ACDE$ with $w=\frac{17}5$ have the sign that needs a lower bound, and $ADE$ with $w=\frac{34}5$ and $ABE$, $BDE$, $ACE$, $CDE$ with $w=\frac{17}{10}$ have the other sign. The remaining edges lie in one null plane, and there the regulated entropies are zero, by a well-known property of null planes \cite{CTT}. For small products no computer is needed, see the remark after Proposition~\ref{low}.
+
+\subsection{A check in ten minutes}\label{sec:ten}
+For $w>0$ solve the first equation for $g\in(0,\frac12)$ and put $g$ into the second one; here $X=\frac12+g\cosh s$:
+\begin{equation}\label{Aw}
+ \arcosh\bigl(1+\tfrac w2\bigr)=\arcosh\tfrac1{2g}+\sqrt{\tfrac14-g^2}\int_0^\infty\!\frac{\dd s}{X+\sqrt X},\qquad A(w)=\int_0^\infty\!\frac{\frac12+g\,e^{-s}}{\sqrt X}\,\dd s-2\sqrt{\tfrac12+g}\,. \end{equation}
+\begin{center}\begin{tabular}{lcccc}\toprule regions $K$&$w_K$&$\vartheta$&$g$&$A(w_K)$\\\midrule
+$E,\ BE,\ CE$, and all that contain $BCE$&$0$&$0$&&$0$\\
+$ABE,\ BDE,\ ACE,\ CDE$&$1.7$&$1.225667$&$0.376551$&$0.2191315$\\
+$AE,\ DE,\ ABDE,\ ACDE$&$3.4$&$1.650193$&$0.306825$&$0.3736646$\\
+$ADE$&$6.8$&$2.161581$&$0.229330$&$0.5893970$\\\bottomrule\end{tabular}\end{center}
+With $S(K)=L\,A(w_K)$ the coefficients of $L$ are $x_E=2A(3.4)-A(6.8)=0.157932$ for $I(A{:}D|E)$, $x_1=x_2=2A(1.7)-A(3.4)=0.064598$ for $I(A{:}D|BE)$ and $I(A{:}D|CE)$, and zero for the two other quantities. So the left side of \eqref{SL} is larger by $0.1579323-0.1291966=0.0287357$ per unit of $L$, or by the factor $1.222$. The product $1.7$ is close to the best one, about $1.68$ (floating-point arithmetic). In units of the entropy the difference is $0.0287\,\frac{\ell_{\rm AdS}^2}{4G}\ln\frac{r_{\max}}{r_{\min}}$, up to a term that stays bounded when $r_{\max}/r_{\min}$ grows.
+
+\emph{Why the logarithm.} The corner has no scale. A dilation by $e$ maps the part of the surfaces with $1<r<e$ to the part with $e<r<e^2$, and the area does not change. \emph{Why the violation.} For small $w$
+\begin{equation}\label{a2} A(w)=\frac{w}{2\pi}-a_2w^2+O(w^3),\qquad a_2=\frac1{8\pi^4}\int_0^\pi\frac{f(\theta)\,f(\pi-\theta)}{\sin^2\theta}\,\dd\theta=0.02334\ldots \end{equation}
+with $f(\theta)=(\theta-\sin\theta\cos\theta)^2+\sin^4\theta$ (expand \eqref{area}; the surfaces enter at this order through $\Ex$ of \eqref{ext} only). The linear term drops out of all conditional mutual informations, and the quadratic one gives $I(A{:}D|K)\propto U_K^2$: the correlation of $A$ and $D$ is quadratic in the displacement of the other ray, as in \cite{C1,En,JR}. If $K$ contains $B$, then $U_K$ is halved and the correlation drops to a quarter. The two terms on the right of \eqref{SL} together make up one half of the left side. At the product $\frac{17}5$ the factor $2$ is reduced to $1.22$.
+
+\emph{Teeth of finite width.} In floating-point arithmetic we computed extremal surfaces for $\cos^2$-shaped teeth directly. The difference per unit of $L$ is $-0.007$, $0.0125$, $0.0216$ for $\delta=2,1,\frac12$, on the way to $0.0287$. So one tooth of $B$ and one of $C$ per factor $e$ in $r$ is enough. There is also a violation without corners: for a straight edge and one smooth lens for each party, with slopes $u/y$, $v/y$ up to $3$, the factor is about $1.22$; for small lenses see \cite{JR}. These numbers are illustrations and are not used below.
+
+\subsection{Further results}
+\emph{The corner function.} For opening angles $0<\Omega<2\pi$ let $\gamma(\Omega)$ be the usual corner function: the regulated entropy of a static corner contains $-\gamma(\Omega)\ln(\text{size}/\text{cutoff})$. With $w=-2-2\cos\Omega$ it is $\gamma=-A(w)$, and boosted corners belong to $\Omega=\pi+i\vartheta$. Theorem~\ref{pick} says that $A$ is a Pick function on $\mathbb C\setminus(-\infty,-4]$; in particular $A'>0$, $A''<0$, $A'''>0$ and so on for $w>-4$. Theorem~\ref{lap} says that $\gamma(\Omega)=\int_0^\infty\rho(\lambda)\,[\cosh\lambda(\pi-\Omega)-1]\,\dd\lambda$ with $\rho>0$. H.~Casini and M.~Huerta proposed the corresponding inequalities for minimal surfaces, checked them numerically, and wrote that at present they could not understand whether such a representation is valid \cite[Section~5.2]{CH}.
+
+\emph{A curved law for corners.} For thin lenses the inequality
+\begin{equation}\label{root} x_E\le\bigl(\sqrt{x_1}+\sqrt{x_2}+\sqrt{x_3}\bigr)^2+I(B{:}C|E),\quad (x_E,x_1,x_2,x_3)=I(A{:}D|K),\ K=E,BE,CE,BCE, \end{equation}
+was proved in \cite{C3}. Theorem~\ref{rootT} proves it for the coefficients $A(w_K)$ of corners with $A,D$ on one ray and $B,C$ on the other, for all products. Proposition~\ref{state} gives a quantum state that obeys strong subadditivity and monogamy and violates \eqref{root}. So a proof of \eqref{root} for all regions would have to use more of holography.
+
+\subsection{Earlier work}
+The violation of \eqref{SL} and the works \cite{C1,C2,C3,En,JR,Ro} are described above. Inequality \eqref{SL} is a part of an inequality of \cite{BNOSSW}, see \cite{C1}; Ju and Root call it the conditional Ingleton inequality. N.~Bao and C.~Ferko \cite{BF} studied it on null planes and expanded the area to fourth order in displacements in two null directions. In three bulk dimensions B.~Czech and X.~Dong \cite{CD} showed that the static inequalities with a contraction proof also hold in time-dependent states. The cusp surface is due to N.~Drukker, D.~Gross and H.~Ooguri \cite{DGO}; M.~Kruczenski \cite{Kr} used cusps of Wilson loops in Minkowski signature; T.~Hirata and T.~Takayanagi \cite{HT} used it for the entropy, and P.~Bueno, R.~Myers and W.~Witczak-Krempa studied its universal features \cite{BMW,BM}. P.~Bueno and W.~Witczak-Krempa \cite{BW} derived bounds for corner functions from the inequalities of \cite{CH}. There is recent work on cusps of line defects. J.~Chandra \cite{Cha} found numerically that several cusp functions, and a corner function of AdS$_4$/BCFT$_3$, are completely monotone in the angle, and conjectures a general origin. J.~Henn and P.~Raman \cite{HR} give evidence of this kind for the cusp anomalous dimension. R.~Lanzetta, I.~Moult and Y.~Wang \cite{LMW1,LMW2} derive bounds from positivity, and G.~Cuomo, S.~Giombi and L.~Tizzano \cite{CGT} study boosted cusps. For the corner function $\gamma$ complete monotonicity on $(0,\pi)$ follows from Theorem~\ref{lap}. We looked at the papers that cite \cite{CH} in INSPIRE, at title searches there for corners, cusps, boosted and null regions, and at the papers named above. This search was limited, it did not cover general repositories, and we make no claim of priority.
+
+\section{Areas and entropies}\label{sec:area}
+The metric of AdS$_4$ is $z^{-2}(-\dd u\,\dd v+\dd y^2+\dd z^2)$. On the half-plane $\mathbb H=\{(y,z):z>0\}$ we use $y=r\cos\theta$, $z=r\sin\theta$, $0<\theta<\pi$, and $\ell=\ln r$. For functions $U,V$ on $\mathbb H$ with gradients $P=\nabla U$, $Q=\nabla V$ the surface $u=U$, $v=V$ has the area
+\begin{equation}\label{area} \int z^{-2}\Ds\;\dd y\,\dd z,\qquad D=1-P\cdot Q-\tfrac14J^2,\quad J=P\times Q=P_yQ_z-P_zQ_y,\end{equation}
+where it is spacelike, that is $D>0$. We write $\Lo\,\phi=\dv(z^{-2}\nabla\phi)$ and
+\begin{equation}\label{EUV} E_U=\dv\bigl(z^{-2}\partial_P\Ds\bigr),\quad E_V=\dv\bigl(z^{-2}\partial_Q\Ds\bigr),\qquad 2\,\partial_P\Ds=-Q+\mathcal N_1,\quad 2\,\partial_Q\Ds=-P+\mathcal N_2 . \end{equation}
+The surface is extremal if $E_U=E_V=0$. Here $\mathcal N_1=(1-D^{-1/2})Q-\frac12JD^{-1/2}Q^\perp$ with $Q^\perp=(Q_z,-Q_y)$, and $\mathcal N_2$ has the same form with $P$ in the place of $Q$ and the other sign of the second term. The coefficients are smooth functions of $P\cdot Q$ and $J$ that vanish for $P\cdot Q=J=0$. So if $|P||Q|$ is bounded and $D$ is bounded away from zero, then
+\begin{equation}\label{N} \begin{gathered} |\mathcal N_1|\le C|P||Q|^2,\quad |\partial_P\mathcal N_1|\le C|Q|^2,\quad|\partial_Q\mathcal N_1|\le C|P||Q|,\quad |\partial_P^2\mathcal N_1|\le C|Q|^3,\quad|\partial_P\partial_Q\mathcal N_1|\le C|Q|,\\ |\mathcal N_2|\le C|P|^2|Q|,\quad |\partial_P\mathcal N_2|\le C|P||Q|,\quad |\partial_Q\mathcal N_2|\le C|P|^2,\quad |\partial_P^2\mathcal N_2|\le C|Q|,\quad |\partial_P\partial_Q\mathcal N_2|\le C|P|.\end{gathered}\end{equation}
+If $V=0$, then the surface lies in the null plane $v=0$, and it is extremal if $\Lo U=0$. The solution of $\Lo\phi=0$ with boundary values $f$, $|f(y)|\le C|y|$, is
+\begin{equation}\label{ext} \Ex[f](y,z)=\frac2\pi\int\frac{z^3f(y')\,\dd y'}{(z^2+(y-y')^2)^2}=\frac2\pi\int\frac{f(y+zs)\,\dd s}{(1+s^2)^2}\,. \end{equation}
+For a function $h(\theta)$ we have
+\begin{equation}\label{Lg} \Lo(r\,h)=r^{-3}\bigl[(h'\sin^{-2}\theta)'-h\sin^{-2}\theta\bigr],\qquad \Lo(h)=r^{-4}(h'\sin^{-2}\theta)' . \end{equation}
+
+\emph{Entropy.} Let $x=X_0(y)$ be the edge of $K$, projected along $t$. A \emph{slice} is the graph $t=f(x,y,z)$, $z\ge0$, of a function with Lipschitz constant $1$ that contains the edge; it is achronal, because AdS$_4$ is conformal to a convex part of Minkowski space. A surface $m$ in a slice \emph{belongs to} $K$ if it is the boundary of a set $\varrho$ of locally finite perimeter such that for some $M$ and all $(y,z)$ the set of $x$ where the indicator functions of $\varrho$ and of $\{x>X_0(y)\}$ differ has length at most $Mz$. With $\mathbb H_\kappa=\{z>\kappa,\ r<1/\kappa\}$ put
+\[ \Ac(m)=\liminf_{\kappa\to0}\,\bigl[\Area\bigl(m\cap\{(y,z)\in\mathbb H_\kappa\}\bigr)-\Area(\mathbb H_\kappa)\bigr],\qquad S(K)=\sup_{\text{slices}}\ \inf_{m}\ \Ac(m). \]
+This is Wall's maximin formula \cite{W}, with a cutoff that is the same for all regions, so that the subtracted constant cancels in all conditional mutual informations. The definition is that of \cite{C1}, except for the shape of $\mathbb H_\kappa$ and the use of a lower limit. By \cite{W} the maximin surface is the extremal surface of least area, under the assumptions stated there. We work with the maximin form only and need no information about other extremal surfaces.
+
+\section{The corner function}\label{sec:corner}
+\begin{proposition}\label{corner} For every $w>0$ the first equation in \eqref{Aw} has one solution $g\in(0,\frac12)$. The rays $u=-\sqrt w\,y$ $(y>0)$, $v=-\sqrt w\,|y|$ $(y<0)$ bound an extremal surface $U=r\,\pa(\theta)$, $V=r\,\pb(\theta)$ with smooth functions $\pa,\pb$ on $[0,\pi]$, $\pb(\theta)=\pa(\pi-\theta)$, and
+\begin{equation}\label{bzero} \pa<0,\ \pb<0\ \text{on }(0,\pi),\qquad \pb=-c_3\theta^3+O(\theta^4),\ c_3>0,\quad \pa=-\sqrt w\cos\theta+O(\theta^3)\quad(\theta\to0). \end{equation}
+Its finite area $\int_0^\pi(\Ds-1)\sin^{-2}\theta\,\dd\theta$ per unit of $\ell$ is $A(w)$ of \eqref{Aw}, and $\dd A/\dd\vartheta=k:=\sqrt{\frac14-g^2}$.
+\end{proposition}
+\begin{proof} On the right side of the first equation both terms decrease in $g$, from $\infty$ to $0$. So there is exactly one solution.
+
+\emph{The curve.} The surface will lie in the AdS$_3$ over the timelike plane $\Pi$ of the rays. In the coordinates $(u,v,y)$ let $r_1=(-\sqrt w,0,1)$, $r_2=(0,-\sqrt w,-1)$; then $r_1^2=r_2^2=1$ and $r_1\cdot r_2=-\cosh\vartheta$. Take null coordinates $n_\pm$ on $\Pi$ in which $r_1=(1,1)$, $r_2=(-e^\vartheta,-e^{-\vartheta})$ and the square of a vector is $n_+n_-$. A dilation invariant surface consists of the points $\tau(n_+,n_-,n_z)$, $\tau>0$, with $n$ on a curve in $\{n_+n_-+n_z^2=1\}$. Its area is $\int\dd\ln\tau\int n_z^{-2}|\dd n|$. For $n_z<1$ write $n_\pm=\sqrt{1-n_z^2}\,e^{\pm\eta}$. Then $|\dd n|^2=\frac{\dd n_z^2}{1-n_z^2}-(1-n_z^2)\,\dd\eta^2$, and boosts of $\Pi$ give a conserved momentum. If its value is $k$ and $n_z=X^{-1/2}$ with $X=\frac12+g\cosh s$, the conservation law reads
+\begin{equation}\label{eta} \frac{\dd\eta}{\dd s}=\frac{k}{2\sqrt X(X-1)}\,,\qquad n_z^{-2}|\dd n|=\tfrac12\sqrt X\,|\dd s| ,\qquad X'^2=k^2+X(X-1),\quad X'=\frac{\dd X}{\dd s}. \end{equation}
+Let $s$ run from $\infty$ to $-\infty$, with $n=r_1$ at $s=\infty$. For $s>0$ we have $\frac{\dd}{\dd s}\ln n_\pm=\frac{X'\pm k\sqrt X}{2X(X-1)}$, and $X'=k$ at $X=1$ by \eqref{eta}. So $n_-$ is smooth and positive there and $n_+$ has a simple zero, and the curve goes on smoothly into the part of $\Pi$ with timelike vectors, where $n_\mp=\pm\sqrt{n_z^2-1}\,e^{\mp\eta}$. At $s=0$ it is reflected. It solves the equation of the conserved momentum and $X$ is not constant, so it is extremal. The value of $\eta$ at $s=0$, as a principal value, is $-\mathrm{PV}\!\int_0^\infty\frac{k\,\dd s}{2\sqrt X(X-1)}$, and the symmetry axis has the direction $r_1+r_2$, for which $\eta=\vartheta/2$. With $\frac1{\sqrt X(X-1)}=\frac1{X-1}-\frac1{X+\sqrt X}$ and $\mathrm{PV}\!\int_0^\infty\frac{\dd s}{\cosh s-\cosh\beta}=-\frac\beta{\sinh\beta}$, $\cosh\beta=\frac1{2g}$, this is the first equation in \eqref{Aw}.
+
+\emph{The area.} The divergent part at each end is $1/n_z=\sqrt X$. So the finite part is $\int_0^{s_0}\sqrt X\,\dd s-2\sqrt{X(s_0)}$ for $s_0\to\infty$. Since $2\sqrt{X(s_0)}=2\sqrt{X(0)}+\int_0^{s_0}X'X^{-1/2}\dd s$ and $X-X'=\frac12+ge^{-s}$, this is $A(w)$. The derivative of a critical length with respect to the end point is the momentum, so $\dd A/\dd\vartheta=k$.
+
+\emph{Graph over $\mathbb H$.} Write a vector of $\Pi$ as $\alpha r_1+\beta r_2$; it has $u=-\sqrt w\,\alpha$, $v=-\sqrt w\,\beta$, $y=\alpha-\beta$, and $n_\pm=\alpha-\beta e^{\pm\vartheta}$. Hence $\beta=\frac{n_--n_+}{2\sinh\vartheta}$, and $y$ is a positive multiple of $e^{\vartheta/2}n_-+e^{-\vartheta/2}n_+$. Let $s>0$. If $X>1$, then $\eta<0$, and with $\xi=\vartheta/2-\eta>0$ the ratio $y/z$ is a positive multiple of $\sqrt{X-1}\cosh\xi$; its derivative in $s$ is $\frac{X'\sqrt X\cosh\xi-k\sinh\xi}{2\sqrt{X(X-1)}}>0$, because $X'>k$. If $X<1$, then $\xi=\vartheta/2-\eta\ge0$ again, $y/z$ is a positive multiple of $\sqrt{1-X}\sinh\xi$, and its derivative is $\frac{k\cosh\xi-X'\sqrt X\sinh\xi}{2\sqrt{X(1-X)}}>0$, because $X'<k$. By symmetry $y/z$ is strictly monotone on the whole curve, and $\theta$ is a smooth parameter. For $s>0$ we have $n_->n_+$, so $\beta>0$, and $\alpha>0$ since $\alpha$ is a positive multiple of $e^\vartheta n_--e^{-\vartheta}n_+$. By symmetry both are positive everywhere, which means $\pa,\pb<0$. Near $s=\infty$, $\eta=-\frac k3n_z^3(1+O(n_z^2))$ by \eqref{eta}, so $\beta=\frac{k}{3\sinh\vartheta}n_z^3(1+O(n_z^2))$ and $\alpha=y+O(n_z^3)$. This gives \eqref{bzero}. \end{proof}
+
+If $U_K\ne V_K$ in \eqref{rays} and $w_K>0$, then a boost in the plane $(t,x)$ makes both slopes equal to $\sqrt{w_K}$. It changes neither slices nor areas nor the cutoff. So we always assume that this has been done.
+
+\begin{theorem}\label{pick} $A(w)$ has an analytic continuation to $\mathbb C\setminus(-\infty,-4]$ with $\im A>0$ for $\im w>0$. For $w>-4$
+\[ A'(w)=\frac1\pi\int_4^\infty\frac{I(t)\,\dd t}{(t+w)^2},\qquad I(t)=\im A(-t+i0), \]
+and $I$ decreases from $+\infty$ at $t=4$ to $\frac\pi2$ at $t=\infty$. In particular $(-1)^nA^{(n+1)}(w)>0$ for all $n\ge0$ and $w>-4$.
+\end{theorem}
+\begin{proof} Let $j(g)=\sqrt{g-\frac12}\sqrt{g+\frac12}$ with principal roots, and
+\[ \Omega(g)=j\int_0^\infty\frac{\dd s}{\sqrt X(X-1)},\qquad A(g)=\int_0^\infty\frac{\frac12+ge^{-s}}{\sqrt X}\,\dd s-2\sqrt{\tfrac12+g}\, . \]
+For $g>\frac12$ these are the opening angle and the finite area of a static corner (the computation of Proposition~\ref{corner} with rotations instead of boosts), and $\dd A=j\,\dd\Omega$.
+
+(1) In the lower half-plane $H=\{\im g<0\}$ we have $\im X<0$ for all $s$, so $X\ne0,1$, and $\Omega$, $A$, $j$ are analytic in $H$ with $\dd A=j\,\dd\Omega$.
+
+(2) \emph{Boundary values on the real axis from below.} For $g>\frac12$, $\Omega>0$ is real. For $0<g<\frac12$, $j=-ik$, and $X-1$ has one zero, whose half residue contributes $\pi$: $\Omega=\pi+i\vartheta$ with $\vartheta$ from \eqref{Aw}. For $-\frac12<g<0$, $j=-ik$, $X-1<0$ and $\sqrt X=-i|X|^{1/2}$ where $X<0$; this gives $\re\Omega=-k\int_{X<0}\frac{\dd s}{|X|^{1/2}(1+|X|)}<0$. For $g<-\frac12$, $j<0$ and $X<0$ for all $s$, so $\re\Omega=0$ and $\im\Omega>0$. As $g\to0$ with $\arg g=-\phi$, $0\le\phi\le\pi$, $\Omega=\pi+i\bigl(\sqrt2\ln\frac1g+c\bigr)+o(1)$ with a real $c$, so $\re\Omega\to\pi-\sqrt2\,\phi$. Finally $\Omega\to0$ for $g\to\infty$ and for $g\to-\frac12$, and $\Omega\to\pi$ for $g\to\frac12$.
+
+(3) Let $\mathcal S=\{0<\re\Omega<\pi,\ \im\Omega>0\}$. When $g$ runs along the real axis from $+\infty$ to $-\infty$, with $H$ on the left and a small half circle around $0$ in $H$, the image does not enter $\mathcal S$ below the height of the half circle: it runs along the lower side of $\mathcal S$, up the right side, over the top to $\re\Omega<0$, back to $0$, and up and down on the imaginary axis. So it surrounds every point of $\mathcal S$ once. By the argument principle $\Omega$ takes every value in $\mathcal S$ exactly once in $H$. So $g$, $j$, $A$ are analytic functions of $\Omega\in\mathcal S$. The map $w=-2-2\cos\Omega$ is conformal from $\mathcal S$ onto $\{\im w>0\}$. The lower side goes to $(-4,0)$, the right side to $(0,\infty)$, the left side to $(-\infty,-4)$. On the lower and on the right side $A$ is real, and there it is the corner function for $-4<w<0$ and for $w>0$.
+
+(4) \emph{The left side.} We show $\re\Omega>0$ for $\re g\ge0$, $\im g\le0$, $g\ne0$. On $g=-iT$, $T>0$, put $q^2=\frac14+T^2\cosh^2s$; then $\re\Omega=\sqrt{T^2+\frac14}\int_0^\infty\bigl(\frac{q-1/2}2\bigr)^{1/2}q^{-2}\dd s>0$. On $g>0$ it is positive by (2), near $0$ it is at least $\pi(1-\frac1{\sqrt2})-o(1)$, and at infinity it tends to $0$. The minimum principle gives the claim. The inverse function $g(\Omega)$ extends continuously to the left side, because the zeros of $\Omega-i\beta$ in the closure of $H$ are isolated. So the points $\Omega=i\beta$, $\beta>0$, come from $g$ with $\re g<0$, $\im g\le0$. There $\re j<0$: for $\im g<0$, $g^2-\frac14$ is not real, so $j$ does not meet the axes, and $j\sim g$ at infinity; for $g<-\frac12$, $j<0$; and $-\frac12\le g<0$ is excluded by $\re\Omega<0$. Hence on the left side $\frac{\dd}{\dd\beta}\im A=\im(ij)=\re j<0$. As $t=2+2\cosh\beta$ on the cut, $I$ is decreasing. For $\beta\to\infty$ we have $g\to0$, and $A-\frac12\vartheta$, $\vartheta=-i(\Omega-\pi)=\beta+i\pi$, tends to a real constant, because $\dd A-\frac12\dd\vartheta=(j+\frac i2)\dd\Omega$ and $j+\frac i2=O(g^2)$, and because the constant is real for $g>0$. So $I\to\frac\pi2$. For $\Omega\to0$, $A\sim-c_0/\Omega$ with $c_0>0$, so $I\to\infty$.
+
+(5) $\im A$ is harmonic for $\im w>0$ with boundary values $\ge0$. It is $O(\log|w|)$ at infinity and $O(|w+4|^{-1/2})$ at $-4$, so it is the Poisson integral of its boundary values, and it is positive. Reflection at $(-4,\infty)$ and differentiation give the formula for $A'$. \end{proof}
+
+\begin{theorem}\label{lap} For $0<\Omega<2\pi$
+\[ \gamma(\Omega)=\int_0^\infty\rho(\lambda)\,\bigl[\cosh\lambda(\pi-\Omega)-1\bigr]\,\dd\lambda,\qquad \rho(\lambda)=\frac2{\pi\sinh\pi\lambda}\int_0^\infty\im A(\Omega{=}i\beta)\,\sin(\lambda\beta)\,\dd\beta\ >\ \frac1{\lambda\sinh\pi\lambda}\,, \]
+where the integral for $\rho$ is an Abel sum at infinity. Consequently $\sum_{i,j}u_iu_j\,\gamma(\Omega_i+\Omega_j)\ge0$ for $\Omega_i\in(0,\pi)$ and real $u_i$ with $\sum u_i=0$, and $(-1)^n\gamma^{(n)}(\Omega)>0$ for $0<\Omega<\pi$, $n\ge0$.
+\end{theorem}
+\begin{proof} By Theorem~\ref{pick} and reflection, $A$ is analytic in $\Omega$ for $0<\re\Omega<2\pi$, $A(2\pi-\Omega)=A(\Omega)$, $A(\bar\Omega)=\overline{A(\Omega)}$, and $\dd^2A/\dd\Omega^2$ decays exponentially for $|\im\Omega|\to\infty$. Put $f(\vartheta)=-\frac{\dd^2A}{\dd\Omega^2}(\pi+i\vartheta)$, an even real function, and $\rho(\lambda)=\frac1{\pi\lambda^2}\int_{-\infty}^\infty f(\vartheta)e^{i\lambda\vartheta}\dd\vartheta$, so that $f(\vartheta)=\int_0^\infty\lambda^2\rho\cos(\lambda\vartheta)\,\dd\lambda$. Shift the line $\re\Omega=\pi$ to $\re\Omega=0+$ and to $\re\Omega=2\pi-0$ and integrate by parts twice. With $A(i\beta+0)=A_r+iA_i$ this gives (the pole of $A$ at $\Omega=0$ adds a multiple of $\delta(\beta)$ to $A_r$, which drops out below)
+\[ \rho\,e^{\pm\pi\lambda}=-\frac2\pi\int_0^\infty\bigl[A_r\cos\lambda\beta\mp A_i\sin\lambda\beta\bigr]\dd\beta . \]
+Subtract the two equations to get the formula for $\rho$. By Theorem~\ref{pick}, $A_i$ decreases from $\infty$ (like $c_0/\beta$) to $\frac\pi2$. The constant $\frac\pi2$ contributes $\frac1{\lambda\sinh\pi\lambda}$. The rest is positive and decreasing, and the sine integral of such a function is positive. For $\lambda\to\infty$ we have $\rho=O(e^{-\pi\lambda})$, so the continuation of $f$ gives $\gamma''(\Omega)=\int\lambda^2\rho\cosh\lambda(\pi-\Omega)\,\dd\lambda$ for $0<\Omega<2\pi$; integrate twice from $\Omega=\pi$, where $\gamma=\gamma'=0$. The double sum is $\int\frac\rho2\bigl[e^{\pi\lambda}(\sum u_ie^{-\lambda\Omega_i})^2+e^{-\pi\lambda}(\sum u_ie^{\lambda\Omega_i})^2\bigr]\dd\lambda$. The last statement follows by differentiation. \end{proof}
+
+\section{Teeth, and the upper bound}\label{sec:up}
+From here on $p=\frac54$ (any $p$ between $1$ and $\frac32$ would do), $N$ is a large fixed number, and $e=(1+\theta/\delta)^{-N}$. Constants $C$ do not depend on $\delta,\Lambda,L$; constants $C_\delta$ do not depend on $L$. All statements for $\theta\le\frac\pi2$ have a mirror image for $\theta\ge\frac\pi2$, with $U\leftrightarrow V$, $P\leftrightarrow Q$ and $\theta\leftrightarrow\pi-\theta$.
+
+After the boost, the edge \eqref{edge} is $u=U_0(y)=-\sqrt w\,y\,\zeta(\ln y)\,\varphi(\ln y/\delta)$ for $y>0$ and $v=V_0(y)=-\sqrt w\,|y|\,\zeta(\ln|y|)\,\hat\varphi(\ln|y|/\delta)$ for $y<0$, where $\varphi,\hat\varphi\ge0$ are smooth with period $1$ and mean $1$: they are $\chi$, $\chi(\cdot+\frac12)$ or the mean of the two.
+
+\begin{lemma}\label{osc} Let $\psi$ be smooth with period $1$ and mean $0$, $f(y)=y\,\psi(\ln y/\delta)$ for $y>0$, $f=0$ for $y<0$, and $H=\Ex[f]$. For $0<\delta\le1$ and $j=0,1,2$
+\[ |\nabla^jH|\le C\,r^{1-j}\delta^{-j}e\quad(\theta\le\tfrac\pi2),\qquad |\nabla^jH|\le C\,\delta^N r^{1-j}(\pi-\theta)^{3-j}\quad(\theta\ge\tfrac\pi2). \]
+Moreover $H$ at $(e^\delta y,e^\delta z)$ is $e^\delta H(y,z)$, and for fixed $\theta$ the mean of $H/r$ over a period of $\ell$ is zero. \end{lemma}
+\begin{proof} The last statement holds because $\Ex$ commutes with dilations and with averages. By scaling let $r=1$. Write $\psi$ as the $m$-th derivative of a periodic function $\psi_m$. Then $\psi(\ln y'/\delta)=\delta^m(y'\partial_{y'})^m\psi_m(\ln y'/\delta)$, and $m$ partial integrations in \eqref{ext} move the derivatives to $y'$ times the kernel; there are no boundary terms at $y'=0$. Each derivative of the kernel costs a factor $C/z$ if $\theta\le\frac\pi2$. So $|\nabla^jH|\le C\delta^mz^{-m-j}$, which is enough for $\theta\ge\delta$. For $\theta\ge\frac\pi2$ the kernel is $z^3$ times a smooth function of $(y,z)$, which gives the second bound. For $\theta\le\delta$ split $f$ with a cutoff at $y'=\frac14$. The part near $0$ has a smooth kernel as before. For the other part use the second form of \eqref{ext}: derivatives in $y$ fall on $f$, each costs $C/\delta$, and a derivative in $z$ gives in addition a factor $s$, with $\int s^2(1+s^2)^{-2}\dd s<\infty$. \end{proof}
+
+\begin{proposition}\label{up} If the edge of $K$ lies in one null plane, then $S(K)=0$. For every $K$ and $\varepsilon>0$ there is a $\delta_0>0$ such that for $0<\delta<\delta_0$ and all large $\Lambda$ there is a $C$ with, for all $L\ge0$,
+\[ S(K)\le(A(w_K)+\varepsilon)\,L+C . \]
+\end{proposition}
+\begin{proof} \emph{One null plane}, say $v=0$. On the slice $v=0$ the area of a surface is the area of its projection to $\mathbb H$, with multiplicity, so $\Ac(m)\ge0$ for all $m$ and $S(K)\ge0$. For $S(K)\le0$ use the argument below with $U=\Ex[U_0]$, $V=0$, $h=1$, where $D=1$ and all errors vanish. Now let $w=w_K>0$.
+
+\emph{Base surface.} Let $r\pa_0=\Ex[f]$ for $f=-\sqrt w\,y$ on $y>0$, $f=0$ on $y<0$; by \eqref{ext} $\pa_0=-\frac{\sqrt w}\pi[(\pi-\theta)\cos\theta+\sin\theta]$. Let $\pb_0(\theta)=\pa_0(\pi-\theta)$, and
+\[ U=\Ex[U_0]+\zeta(\ell)\,r(\pa-\pa_0),\qquad V=\Ex[V_0]+\zeta(\ell)\,r(\pb-\pb_0), \]
+with $\pa,\pb$ from Proposition~\ref{corner}. By \eqref{bzero}, $\pa-\pa_0$ and $\pb-\pb_0$ are $O(\theta^3)$ and $O((\pi-\theta)^3)$. So this surface has the edge of $K$. For $1\le\ell\le L-1$ we have $U=r\pa+H+\Phi$, where $H$ is as in Lemma~\ref{osc} and $\Phi$ comes from the ramps of $\zeta$, $|\nabla^j\Phi|\le Cr^{1-j}\theta^{3-j}\,(e^{-2\ell}+e^{-2(L-\ell)})$, and similarly $V=r\pb+G+\hat\Phi$. So for $\theta\le\frac\pi2$
+\begin{equation}\label{PQ} |P|\le C(1+\delta^{-1}e),\quad r|\nabla P|\le C(1+\delta^{-2}e),\quad |Q|\le C\theta^2,\quad r|\nabla Q|\le C\theta. \end{equation}
+In particular $|P||Q|\le C$. For small $\delta$ and large $\Lambda$ we have $D\ge d>0$ with $d$ independent of $\delta$: near the rays $P\cdot Q$ and $J$ are small; elsewhere the surface is close to $\zeta$ times the corner, and $1-xP\cdot Q-\frac14x^2J^2$ is concave in $x=\zeta^2$, positive at $x=0$ and at $x=1$.
+
+\emph{A timelike hypersurface.} Let $\kappa=\delta^3$ and $h(\theta)=\kappa+(1-\kappa)\min\{1,(\theta/\theta_1)^{2p}\}$ with a small $\theta_1$ to be fixed. Let $\mathcal T$ consist of the points
+\[ (U-\tau,\ V-h(\theta)\tau)\ \text{ for }\theta\le\tfrac\pi2,\qquad (U-h(\pi-\theta)\tau,\ V-\tau)\ \text{ for }\theta\ge\tfrac\pi2,\qquad \tau\in\R . \]
+For fixed $(y,z)$ this is a timelike line. A slice $t=f(x,y,z)$ meets it in exactly one point, and $\tau$ is a locally Lipschitz function on $\mathbb H$. So every slice through the edge contains the surface $M'$ with $U'=U-\tau$, $V'=V-h\tau$. We have $|U-U_0|+|V-V_0|\le C_\delta z$, where $U_0,V_0$ are taken at the same $y$, because the gradients of $U$ and $V$ are bounded uniformly in $L$. The point of $M'$ and the edge point with the same $y$ do not have timelike separation, so $(U-U_0-\tau)(V-V_0-h\tau)\le z^2$ (or its mirror image), and since $h\ge\kappa$ this implies $|\tau|\le Mz$, where $M$ does not depend on $L$. So $M'$ belongs to $K$. It is enough to bound its area.
+
+\emph{A quadratic bound.} $M'$ is nowhere timelike, so $D'=D(\nabla U',\nabla V')\ge0$, and $\sqrt{D'}\le\frac{D+D'}{2\Ds}$. Insert $P'=P-\nabla\tau$, $Q'=Q-\nabla(h\tau)$ for $\theta\le\frac\pi2$ and leave out the square of $J'-J$, which has the good sign. With $\Psi=z^{-2}D^{-1/2}$ this gives
+\[ z^{-2}\bigl(\sqrt{D'}-\Ds\bigr)\le-z^{-2}\bigl[\partial_P\Ds\cdot\nabla\tau+\partial_Q\Ds\cdot\nabla(h\tau)\bigr]-\tfrac12\Psi\bigl[h|\nabla\tau|^2+\tau\nabla\tau\cdot\nabla h+\tfrac12J\,\tau\,\nabla\tau\times\nabla h\bigr]. \]
+Integrate by parts. The terms with $\nabla h$ vanish near $\theta=\frac\pi2$, so the two halves of $\mathbb H$ do not interfere. Up to boundary terms the integral of the right side is $\int\tau(E_U+hE_V)-q(\tau)$, with
+\begin{equation}\label{q} q(\tau)=\int\tfrac12\Psi h|\nabla\tau|^2-\tfrac14\tau^2\bigl[\dv(\Psi\nabla h)+\tfrac12\nabla(\Psi J)\times\nabla h\bigr] \end{equation}
+on $\theta\le\frac\pi2$ and its mirror image on $\theta\ge\frac\pi2$. By \eqref{Lg}, for $\theta<\theta_1$, $\Lo h=-(1-\kappa)\,2p(3-2p)\,\theta_1^{-2p}\,\theta^{2p-4}r^{-4}(1+O(\theta^2))$, and at $\theta=\theta_1$ the slope of $h$ jumps down, which gives a further negative term. By \eqref{PQ}, $D-1$ and $J$ are $O(\theta^2(1+\delta^{-1}e))$ and their gradients are $O(r^{-1}(\theta+\theta^2\delta^{-2}e+\theta\delta^{-1}e))$. So the replacement of $\Psi$ by $z^{-2}$ and the term with $J$ change the square bracket by a relative amount of at most $C(\theta_1^2+\delta)$. We fix $\theta_1$ small, and then let $\delta$ be small. Then the bracket is at most $-c\,\theta^{2p-4}r^{-4}$ for $\theta<\theta_1$, and zero for $\theta_1<\theta\le\frac\pi2$. Together with the gradient term, on arcs $r=$ const., this gives
+\begin{equation}\label{qpos} q(\tau)\ \ge\ c\int\tau^2\,r^{-4}(\sin\theta)^{2p-4}\,\dd y\,\dd z+\tfrac14\int\Psi h|\nabla\tau|^2,\qquad c>0\text{ independent of }\delta. \end{equation}
+
+\emph{Boundary terms} on $\partial\mathbb H_\kappa$, for fixed $\delta,\Lambda,L$; here the cutoff is called $z_0$. On the arc $r=1/z_0$ they tend to zero, because there $|\nabla U|+|\nabla V|\le C'z^2r^{-4}$, $|\tau|\le Mz$, and $\nabla h$ is tangential. On $z=z_0$ the terms with $\tau^2\nabla h$ are at most $CM^2\int|\partial_zh|\,\dd y\le C_\delta$, since $|\tau|\le Mz$; the term with $J$ tends to zero. The linear terms are at most $C'\int_{z=z_0}z^{-1}|\tau|\,\dd y$ over a bounded interval, because $\partial_zU$ and $\partial_zV$ are $O(z)$; outside of it they are $O(z^2y^{-4})$, which contributes $O(z_0)$. If $\int z^{-2}|\nabla\tau|^2$ over a neighbourhood of this interval is infinite, then the regulated area of $M'$ is $-\infty$: the integrand of $q$ is at least that of the last term in \eqref{qpos}, and all boundary terms and $\int|\tau|(|E_U|+h|E_V|)\,\dd y\,\dd z$ are bounded, by $|\tau|\le Mz$ and the bounds for $E_U,E_V$ below. If it is finite, then $\int z^{-4}\tau^2<\infty$ by Hardy's inequality, so there is a sequence $z_0\to0$ along which $\int_{z=z_0}z^{-3}\tau^2\dd y\to0$, and the linear terms tend to zero along it. As $\Ac$ is a lower limit, this suffices.
+
+\emph{The linear term.} By \eqref{qpos}, $\int\tau(E_U+hE_V)-q(\tau)\le\frac1{4c}\int(E_U+hE_V)^2\,r^4(\sin\theta)^{4-2p}\,\dd y\,\dd z$. For $1\le\ell\le L-1$ the corner has $E_U=E_V=0$, and $\Lo H=\Lo G=0$. So $2E_U$ is the divergence of $z^{-2}$ times the difference of $\mathcal N_1$ at $(P,Q)$ and at the corner, and similarly for $E_V$. By \eqref{N} and \eqref{PQ}, with a slightly smaller $N$ in $e$,
+\begin{equation}\label{res} |E_U|\le Cr^{-3}\,\theta\,\delta^{-1}e+\dots,\qquad |E_V|\le Cr^{-3}\,\theta^{-1}\delta^{-2}e+\dots\qquad(\theta\le\tfrac\pi2), \end{equation}
+where the dots stand for the contribution of $\Phi,\hat\Phi$, at most $C_\delta r^{-3}\theta^{-1}(e^{-2\ell}+e^{-2(L-\ell)})$ for $E_V$ and the same without $\theta^{-1}$ for $E_U$. In the ramps and next to them $r^3E_U$ and $r^3\theta E_V$ are bounded by $C_\delta$, because $\Lo\Ex=0$ and $\Lo(\zeta r(\pa-\pa_0))=O(r^{-3})$; where $\zeta=0$ we have $U=\Ex[U_0]$, $V=\Ex[V_0]$, and they decay exponentially in the distance of $\ell$ from the ramps. Since $\dd y\,\dd z=r^2\dd\ell\,\dd\theta$ and $h\le\kappa+C\theta^{2p}$, the integral is at most
+\[ CL\int_0^{\pi/2}\bigl[\theta^2\delta^{-2}+(\kappa^2+\theta^{4p})\theta^{-2}\delta^{-4}\bigr]e^2\,\theta^{4-2p}\,\dd\theta+C_\delta\ \le\ CL\,\bigl(\delta^{5-2p}+\kappa^2\delta^{-1-2p}+\delta^{2p-1}\bigr)+C_\delta . \]
+All three powers of $\delta$ are positive.
+
+\emph{The area of the base surface.} Expand $\Ds$ at the corner. The terms that are linear in $\nabla H,\nabla G$ have the mean zero over a period of $\ell$ by Lemma~\ref{osc}. The terms of second order are at most $C|Q|^2|\nabla H|^2\le C\theta^4\delta^{-2}e$ for $\theta\le\frac\pi2$, up to powers $\delta^N$. After division by $\sin^2\theta$ their integral over $\theta$ is $O(\delta)$. So $\Ac=L\,(A(w)+O(\delta))+O(C_\delta)$. \end{proof}
+
+\section{The slice between two null planes, and the lower bound}\label{sec:low}
+\subsection{The slice}
+Let $U,V\le0$ be functions on $\mathbb H$ that belong to the edge of $K$, and
+\[ R=r\cos^{2p}\tfrac\theta2,\qquad S=r\sin^{2p}\tfrac\theta2 . \]
+Consider the family of surfaces (\emph{leaves})
+\begin{equation}\label{leaf} (u,v)=(U-cR,\ V+cS),\qquad c_-\le c\le c_+,\quad c_-=U/R\le0,\quad c_+=-V/S\ge0 . \end{equation}
+At $c_-$ we have $u=0$, and at $c_+$ we have $v=0$. The hypersurface $\Sigma$ consists of the points \eqref{leaf}, of the points with $v=0$ and $u\le U-c_+R$, and of the points with $u=0$ and $v\le V+c_-S$. For fixed $(y,z)$ this is a curve along which $x$ runs from $\infty$ to $-\infty$. For $z\to0$ it is the slice $t=-|x|$ of Section~\ref{sec:reg}. Let $P_c=P-c\nabla R$, $Q_c=Q+c\nabla S$ be the gradients on the leaf $c$, $D_c=D(P_c,Q_c)$, and
+\begin{equation}\label{Hc} H_c=R\,E_U(c)-S\,E_V(c), \end{equation}
+where $E_U(c)$, $E_V(c)$ are the expressions \eqref{EUV} for the leaf $c$.
+
+\begin{lemma}\label{cal} (a) The points \eqref{leaf} form a spacelike hypersurface where
+\begin{equation}\label{SP} |S\nabla U+R\nabla V+c\,(R\nabla S-S\nabla R)|<2\sqrt{RS}. \end{equation}
+If \eqref{SP} holds for $c=c_-$ and $c=c_+$, it holds for all $c$ between them. If it holds for $(U,V)$, it holds for $(\zeta U,\zeta V)$, $0\le\zeta\le1$ constant, with the corresponding $c_\pm$. If it holds everywhere, $\Sigma$ is a slice.
+
+(b) Let $\Sigma$ be a slice and let the boundary terms below vanish. Then every surface $m$ in $\Sigma$ that belongs to $K$ satisfies
+\[ \Ac(m)\ \ge\ \int_{\mathbb H}z^{-2}(\Ds-1)\,\dd y\,\dd z-\int_{\mathbb H}\int_{c_-}^{c_+}\max\{0,-\operatorname{sgn}(c)\,H_c\}\,\dd c\,\dd y\,\dd z . \]
+\end{lemma}
+\begin{proof} (a) The covector $S(\dd u-P_c\cdot\dd\vec y)+R(\dd v-Q_c\cdot\dd\vec y)$, $\vec y=(y,z)$, annihilates the tangent vectors of the hypersurface. The inverse metric has $\langle\dd u,\dd v\rangle=-2$ (without the factor $z^2$), so its square is $-4RS+|SP_c+RQ_c|^2$, which is negative iff \eqref{SP} holds. The left side of \eqref{SP} is convex in $c$. For $c=-V/S$ and for $c=U/R$ the vector in \eqref{SP} is linear in $(U,V)$. Finally $\Sigma$ is a graph $t=f(x,y,z)$ over the convex set $\{z\ge0\}$; it is spacelike or null almost everywhere, so $f$ has the Lipschitz constant $1$.
+
+(b) On the part \eqref{leaf} of $\Sigma$, with coordinates $(c,y,z)$, a surface $c=c(y,z)$ has the area $\int\mathcal F(c,\nabla c)$, where $\mathcal F(c,\pi)=z^{-2}\sqrt{D(P_c-R\pi,Q_c+S\pi)}$. Let $\omega$ be the $2$-form that is the area element on the leaves and that vanishes on planes that contain the unit normal $\nu$ of the leaves in $\Sigma$. For a surface $c(y,z)$, $\omega=[\mathcal F(c,0)+\partial_\pi\mathcal F(c,0)\cdot\nabla c]\,\dd y\,\dd z$. So $|\omega|\le$ area on every surface, and
+\[ \dd\omega=\bigl[\partial_c\mathcal F(c,0)-\dv_{(y,z)}\partial_\pi\mathcal F(c,0)\bigr]\dd c\,\dd y\,\dd z=H_c\,\dd c\,\dd y\,\dd z . \]
+On the two parts of $\Sigma$ in the null planes let $\omega=z^{-2}\dd y\,\dd z$. This form is closed, and in a null plane the area of a surface is the area of its projection, so again $|\omega|\le$ area. The surface $c=c_+$ lies in the null plane $v=0$. So its area element is $z^{-2}\dd y\,\dd z$, and the form of the leaves is at most this on it. Hence in the direction of growing $c$ the form $\omega$ jumps up at $c=c_+$. In the same way it jumps up at $c=c_-$ in the direction of decreasing $c$. Let $m$ be the boundary of $\varrho$, and compare with the leaf $c=0$. By Stokes' theorem $\int_m\omega-\int_{c=0}\omega$ is the integral of $H_c$ over the part of $\varrho^c$ with $c>0$, up to $c_+$, minus the integral of $H_c$ over the part of $\varrho$ with $c<0$, down to $c_-$, plus the two jump terms, which are not negative. (Here $\varrho$ lies on the side of large $x$, that is of large $c$, and its indicator function has bounded variation; for surfaces $c(y,z)$ the signs are those of $\int_0^{c(y,z)}H_c\,\dd c$.) The area of $m$ is at least $\int_m\omega$. The boundary terms are the integrals of $\int_0^c\partial_\pi\mathcal F(c',0)\,\dd c'$ over $\partial\mathbb H_\kappa$. \end{proof}
+
+\subsection{Corners and teeth}
+Consider first a corner $U=r\pa(\theta)$, $V=r\pb(\theta)$ with smooth functions on $[0,\pi]$ that obey \eqref{bzero} and its mirror image. They need not be the exact ones. Then $c_\pm$, $D_c$ and $r^2H_c$ depend on $\theta$ only. From \eqref{EUV} we have
+\begin{equation}\label{H2} 2H_c=S\,\Lo U-R\,\Lo V-c\,(R\,\Lo S+S\,\Lo R)+R\dv\bigl(z^{-2}\mathcal N_1(P_c,Q_c)\bigr)-S\dv\bigl(z^{-2}\mathcal N_2(P_c,Q_c)\bigr), \end{equation}
+and by \eqref{Lg}
+\begin{equation}\label{LRS} -\Lo R=r^{-3}\cos^{2p-4}\tfrac\theta2\Bigl[\tfrac{p(3-2p)}8+\tfrac{2-p}8\cot^2\tfrac\theta2\Bigr]>0,\qquad -\Lo S=r^{-3}\sin^{2p-4}\tfrac\theta2\Bigl[\tfrac{p(3-2p)}8+\tfrac{2-p}8\tan^2\tfrac\theta2\Bigr]>0 . \end{equation}
+So the term with the factor $c$ always has the sign that Lemma~\ref{cal} needs. For $\theta\to0$ and bounded $c$ we have $|Q_c|\le C\theta^{2p-1}$, and \eqref{N} gives, uniformly in $c$,
+\begin{equation}\label{asy} r^2\,\frac{H_c-H_0}c=\Bigl(\frac{p(3-2p)}{4^p}+o(1)\Bigr)\theta^{2p-4},\qquad \frac{|SP_c+RQ_c|}{2\sqrt{RS}}=O(\theta^{p-1}). \end{equation}
+
+\begin{proposition}\label{low} Let $w>0$, and let $\pa,\pb$ be smooth on $[0,\pi]$ with \eqref{bzero} and its mirror image. Suppose that for the corner \eqref{SP} holds at $c=c_\pm$ and that $D_c>0$. Put
+\[ k_c(\theta)=\frac{\min\{\sin\frac\theta2,\cos\frac\theta2\}^{2p-2}}{4\sin^2\theta\;D_c^{3/2}},\qquad \hat k(\theta)=\max_{c_-\le c\le c_+}k_c(\theta), \]
+and suppose that there is a function $n(\theta)$, bounded below by a positive constant, with
+\begin{equation}\label{HH} \frac1c\Bigl(\frac{r^2H_c}{k_c}-\frac{r^2H_0}{k_0}\Bigr)\ \ge\ n(\theta)\qquad(c_-\le c\le c_+,\ c\ne0). \end{equation}
+Then for every $K$ with $w_K=w$ and every $\varepsilon>0$ there is a $\delta_0>0$ such that for $0<\delta<\delta_0$ and all large $\Lambda$ there is a $C$ with, for all $L\ge0$,
+\[ S(K)\ \ge\ L\,\Bigl(\int_0^\pi\frac{\Ds-1}{\sin^2\theta}\,\dd\theta-\int_0^\pi\frac{\hat k}{2n}\Bigl(\frac{r^2H_0}{k_0}\Bigr)^2\dd\theta-\varepsilon\Bigr)-C . \]
+\end{proposition}
+\begin{proof} Let $U=\zeta(\ell)(r\pa+H)$, $V=\zeta(\ell)(r\pb+G)$, where $H$ and $G$ are the functions of Lemma~\ref{osc} for $\psi=-\sqrt w(\varphi-1)$ and for $-\sqrt w(\hat\varphi-1)$ on the other ray. This surface has the edge of $K$.
+
+\emph{$U$ and $V$ are negative} for small $\delta$. Let $\theta\le\frac\pi2$, $r=1$. $V<0$ since $\pb\le-c\theta^3$ and $|G|\le C\delta^N\theta^3$. Next, $r\pa+H=\Ex[-\sqrt w\,y\varphi]+r(\pa-\pa_0)$, and the last term is $O(\theta^3)$. The first one is at most $-c\,\delta^{-3}\theta^3$ for $\theta\le\delta$, since the kernel in \eqref{ext} is at least $cz^3\delta^{-4}$ on a whole period of the teeth. For $\theta\ge\delta$ it is at most $-c$. So the sum is negative for $\theta\le\theta_2$, and for $\theta\ge\theta_2$, $\pa\le-c$ and $H$ is small.
+
+\emph{Conditions for the toothed surface, where $\zeta=1$.} Let $\theta\le\frac\pi2$. The numbers $c_\pm$ are bounded, and on the leaves
+\begin{equation}\label{PQc} |P_c|\le C(1+\delta^{-1}e),\quad r|\nabla P_c|\le C(1+\delta^{-2}e),\quad|Q_c|\le C\theta^{2p-1},\quad r|\nabla Q_c|\le C\theta^{2p-2}. \end{equation}
+Let $\Delta$ denote the difference of a quantity for the toothed surface and for the corner at the same $c$. We have $|\Delta D_c|\le C\delta^{-1}e\,\theta^{2p-1}+C\delta^N\le C\delta^{2p-2}$, so $D_c$ stays away from zero and \eqref{N} applies. In \eqref{H2} only the last two terms contribute to $\Delta(H_c-H_0)$, since $\Lo H=\Lo G=0$. Write $\mathcal N_i(c)-\mathcal N_i(0)=\int_0^c\partial_{c'}\mathcal N_i\,\dd c'$ with $\partial_c\mathcal N_i=-\partial_P\mathcal N_i\nabla R+\partial_Q\mathcal N_i\nabla S$, and use \eqref{N}, \eqref{PQc}, $|\nabla R|\le C$, $|\nabla S|\le C\theta^{2p-1}$ and $\Delta P=\nabla H$. Up to terms with $\delta^N$,
+\begin{align*} |\Delta\partial_c\mathcal N_1|&\le C|\nabla H|\,\bigl(|Q_c|^3+|Q_c||\nabla S|\bigr)\le C\delta^{-1}e\,\theta^{4p-2},\\ |\Delta\partial_c\mathcal N_2|&\le C|\nabla H|\,\bigl(|Q_c|+|P_c||\nabla S|\bigr)\le C\delta^{-2}e\,\theta^{2p-1}, \end{align*}
+and a derivative costs at most $C/(r\theta)+C/(r\delta)$. Multiply by $Rz^{-2}$ and by $Sz^{-2}\le Cr^{-1}\theta^{2p-2}$. The result is
+\[ r^2|\Delta(H_c-H_0)|\le C|c|\,\theta^{2p-4}\bigl(\theta^{2p-1}\delta^{-1}+\theta^{2p}\delta^{-2}\bigr)(1+\theta/\delta)\,e\ \le\ C|c|\,\theta^{2p-4}\,\delta^{2p-2}. \]
+In the same way
+\[ r^2|\Delta H_0|\le C\bigl(\theta\,\delta^{-1}+\theta^{2p-1}\delta^{-2}\bigr)e . \]
+We keep for $k_c$ the function of the corner. It is at least $C^{-1}\theta^{2p-4}$, and $|k_c^{-1}-k_0^{-1}|\le C|c|\,\theta^{4-2p}$. So the teeth change the left side of \eqref{HH} by at most $C(\delta^{2p-2}+\delta^{4-2p}+\delta)$, and \eqref{HH} holds for the toothed surface with $(1-\varepsilon')n$, where $\varepsilon'\to0$ as $\delta\to0$. This includes the values of $c$ between the toothed $c_\pm$ that are outside the interval of the corner: for $\theta\ge\theta_2$ the numbers $c_\pm$ converge as $\delta\to0$, and for small $\theta$, by \eqref{asy}, the left side of \eqref{HH} is $p(3-2p)+o(1)$ for all bounded $c$; if necessary we replace $n(\theta)$ there by the minimum of $n(\theta)$ and $\frac12p(3-2p)$, which changes the loss by as little as we like. In \eqref{SP} the teeth change the left side, divided by $2\sqrt{RS}$, by at most $C\theta^p\delta^{-1}e\le C\delta^{p-1}$ and through $c_\pm$, and near the ray the left side is small. So \eqref{SP} holds with a margin that does not depend on $\delta$.
+
+\emph{Loss.} For the toothed surface put $h_0=r^2H_0/k_0$ and $n'=(1-\varepsilon')n$. By \eqref{HH}, $-r^2H_c\le k_c(-h_0-n'c)$ for $c>0$ and $r^2H_c\le k_c(h_0-n'|c|)$ for $c<0$. So $\int_0^{c_+}\max\{0,-r^2H_c\}\dd c$ and $\int_{c_-}^0\max\{0,r^2H_c\}\dd c$ are at most $\max_ck_c\,h_0^2/(2n')$, and one of them is zero. For $0\le\ell\le L$ this gives the integral in the Proposition, up to a factor $1+\varepsilon''$, plus $C_{\varepsilon''}L$ times
+\[ \int_0^{\pi/2}\bigl(\theta^2\delta^{-2}+\theta^{4p-2}\delta^{-4}\bigr)e^2\,\theta^{4-2p}\,\dd\theta\le C\bigl(\delta^{5-2p}+\delta^{2p-1}\bigr) . \]
+
+\emph{Ramps.} Condition \eqref{SP} for $\zeta(\ell)$ times a surface follows from Lemma~\ref{cal}(a), up to the terms with $\nabla\zeta$, which change the left side divided by $2\sqrt{RS}$ by at most $C/\Lambda$; so it holds for large $\Lambda$. The loss there is finite: near the rays, by \eqref{H2} and \eqref{N}, $H_c-H_0$ has the good sign for $\theta\le\theta_3(\delta)$ and $r^2|H_0|\le C_\delta(1+\theta^{2p-2})$, and elsewhere $H_c$ is bounded. Since the ramps are dilates of fixed pieces, up to a shift of the phase of the teeth, the loss is at most $C_\delta$, uniformly in $L$. For smaller and larger $r$ we have $U=V=0$, and $\Sigma$ is $t=-|x|$.
+
+\emph{Boundary terms.} On $z=z_0$, near the right ray, the set of all $c$ between the caps where $\varrho$ and the side $c>0$ differ has length at most $C'z$, for a surface that belongs to $K$. By \eqref{N} and \eqref{PQc} $|\partial_\pi\mathcal F|\le Cz^{-2}(R|Q_c|+S|P_c|)\le C'z^{-2}(z^2+z^{2p-1}+z^{2p})$ for fixed $\delta,\Lambda,L$. So the boundary terms are $O(z_0+z_0^{2p-2})$. In the caps, and where $U=V=0$, there are none.
+
+\emph{Area.} As at the end of the proof of Proposition~\ref{up}, $\int z^{-2}(\Ds-1)$ over $0\le\ell\le L$ is $L$ times the integral of the corner plus $O(\delta)L$, and the ramps contribute $O(C_\delta)$. \end{proof}
+
+\begin{remark} \emph{Small products need no computer.} For $w\to0$ the exact corner has $U,V=O(\sqrt w)$. Then $c_\pm=O(\sqrt w)$, the left side of \eqref{SP} divided by $2\sqrt{RS}$ is $O(\sqrt w)$, uniformly in $\theta$, and the terms with $\mathcal N_1,\mathcal N_2$ in $H_c-H_0$ are $O(w)$ relative to the term with the factor $c$, by \eqref{N} and \eqref{LRS}. As $H_0=0$, Proposition~\ref{low} gives $S(K)=L\,A(w_K)$ up to $\varepsilon L+C$ for all small products. With $ab=s$, \eqref{a2} gives $4A(2s)-A(4s)-4A(s)=4a_2s^2+O(s^3)>0$. So \eqref{SL} fails, by a factor that tends to $2$.\end{remark}
+
+\subsection{The certificate and the end of the proof}
+\begin{lemma}[computer-assisted]\label{cert} Let $w=\frac{17}5$, $p=\frac54$, $\pa=-\frac{\sqrt w}2(q+\cos\theta)$, $\pb=-\frac{\sqrt w}2(q-\cos\theta)$, $q=1-\frac12\sin^2\theta+\sum_{k=3}^{12}q_k\sin^k\theta$, with the numbers
+\begin{gather*} q_3,\dots,q_{12}=0.1049603,\ -0.1259879,\ 0.0583277,\ -0.1719675,\ 0.5806815,\ -1.4956718,\\ 2.3916508,\ -2.3336654,\ 1.2662138,\ -0.2978195 . \end{gather*}
+These functions obey \eqref{bzero}. The ratio of the two sides of \eqref{SP} is at most $0.9396$ at $c=c_\pm$, $D_c>0$, \eqref{HH} holds with a function $n\ge0.268$, and the two integrals in Proposition~\ref{low} are $0.3736646197$ (rounded) and at most $5.8\cdot10^{-6}$. Moreover $A(\frac{17}{10})\le0.21913147$ and $A(\frac{34}5)\le0.58939698$. \end{lemma}
+\begin{proof} For $\theta\le\frac\pi2$ the function $r^2H_c/k_c$ is a polynomial in $c$. So the left side of \eqref{HH} is a polynomial in $c$, too; its coefficients are explicit functions of $\sin(\theta/2)$, continuous up to $0$. The program \texttt{certificate.py} encloses it with ball arithmetic (FLINT/Arb), on $6000$ intervals for $\sin(\theta/2)$ that cover $[0,\frac1{\sqrt2}]$ and on $64$ pieces for each of $[0,c_+]$ and $[c_-,0]$. On the same intervals it encloses $D_c$, the two sides of \eqref{SP} at $c=c_\pm$, $\pa$, $\pb/\sin^3\frac\theta2$ and the second integral. The interval $\theta>\frac\pi2$ follows by reflection. The first integral and the values of $A$, from \eqref{Aw}, are enclosed by numerical integration with error bounds. \end{proof}
+The function $n$ is taken as the minimum over $c$ on each interval, $\hat k$ is bounded with the minimum of $D_c$, and the program uses these numbers for the second integral. A separate program, \texttt{slice\_scan.py}, uses only the area functional and floating-point arithmetic. It finds the same quantities: ratio $0.9392$, $n=0.287$ for $c>0$ and $0.348$ for $c<0$ (the program with intervals: at least $0.268$ and $0.327$).
+
+\begin{proof}[Proof of Theorem~\ref{T1}] Of the sixteen regions $K$, those with $U_K=0$ or $V_K=0$ have $S(K)=0$ by Proposition~\ref{up}. These are $E,BE,CE$ and all that contain $BCE$. So $I(B{:}C|E)=I(A{:}D|BCE)=0$, and the left side in Theorem~\ref{T1} is
+\[ S(AE)+S(DE)+S(ABDE)+S(ACDE)-S(ADE)-S(ABE)-S(BDE)-S(ACE)-S(CDE). \]
+For the first four, $w_K=2ab=\frac{17}5$, and Proposition~\ref{low} with Lemma~\ref{cert} gives $S(K)\ge(0.3736588-\varepsilon)L-C$. For $ADE$, $w_K=4ab=\frac{34}5$, and for the last four $w_K=ab=\frac{17}{10}$. By Proposition~\ref{up} and Lemma~\ref{cert} their entropies are at most $(0.58939698+\varepsilon)L+C$ and $(0.21913147+\varepsilon)L+C$. Finally $4\cdot0.3736588-0.58939698-4\cdot0.21913147>0.0287$. \end{proof}
+
+\section{A curved law for corners}\label{sec:root}
+\begin{theorem}\label{rootT} Let $U_0\in\R$, $V_0\ge0$ and $b_B,b_C,a_A,a_D\ge0$, and for the unions $K$ of $E$ with some of $A,B,C,D$ let
+\[ w_K=\Bigl(U_0+\sum_{P\in\{B,C\},P\not\subset K}b_P\Bigr)\Bigl(V_0+\sum_{P\in\{A,D\},P\subset K}a_P\Bigr)>-4 . \]
+Let $x_E,x_1,x_2,x_3$ be the four quantities in \eqref{root}, computed with $S(K)=A(w_K)$. Then $\sqrt{x_E}\le\sqrt{x_1}+\sqrt{x_2}+\sqrt{x_3}$. \end{theorem}
+\begin{proof} For a region with the first factor $U$ the quantity is
+\[ x(U)=-\int_0^{a_A}\!\!\int_0^{a_D}\partial_s\partial_{s'}A\bigl(U(V_0+s+s')\bigr)\dd s'\dd s=U^2\mu(U),\qquad \mu(U)=\int_0^{a_A}\!\!\int_0^{a_D}\bigl[-A''\bigl(U(V_0+s+s')\bigr)\bigr]\dd s'\dd s . \]
+By Theorem~\ref{pick}, $-A''>0$ and $A'''>0$ on $(-4,\infty)$. Since $V_0+s+s'\ge0$, $\mu$ is positive and does not increase in $U$. The first factors of $E,BE,CE,BCE$ are $U_E=U_0+b_B+b_C$, $U_1=U_0+b_C$, $U_2=U_0+b_B$, $U_3=U_0$, so $U_E=U_1+U_2-U_3$. If $U_E\ge0$, then $U_E\ge U_1,U_2,U_3$, so $\mu(U_E)$ is at most each of the other three values, and $|U_E|\le|U_1|+|U_2|+|U_3|$. This gives $\sqrt{x_E}=|U_E|\sqrt{\mu(U_E)}\le\sqrt{x_1}+\sqrt{x_2}+\sqrt{x_3}$. If $U_E<0$, then $U_3\le U_E<0$, so $|U_E|\le|U_3|$ and $\mu(U_E)\le\mu(U_3)$, and $x_E\le x_3$. \end{proof}
+With the propositions above this is a statement about entropies: for corners with teeth, $S(K)/L\to A(w_K)$ (first $L\to\infty$, then $\delta\to0$) whenever the conditions of Proposition~\ref{low} hold for the exact corner; the upper bound always holds. In floating-point arithmetic the conditions hold at the products $0.2,1,2,3$ and $3.4$ and fail, for this choice of $R$ and $S$, at $5$. For products between $-4$ and $0$ a corner is static in a suitable frame. In the family of Theorem~\ref{rootT} with $U_0=V_0=0$ one has $x_3=0$, and the theorem says that the left side of \eqref{SL} is at most twice the right side. This factor is approached for small products.
+
+\emph{All parties on both rays.} If each party has teeth on both rays, then
+\[ w_K=\Bigl(U_0+\sum_{P\not\subset K}b_P\Bigr)\Bigl(V_0+\sum_{P\subset K}a_P\Bigr),\qquad P\in\{A,B,C,D\}, \]
+and we have no proof of \eqref{root}. The program \texttt{rootlaw.py} evaluated $238{,}715$ random samples with slopes of both signs; the static inequality \eqref{SL} fails in $2{,}490$ of them and \eqref{root} in none. (In $319{,}035$ samples of the family of Theorem~\ref{rootT}, \eqref{SL} fails in $72{,}148$.) These are floating-point samples, not a proof. There is a reduction. The numbers $(x_E,x_1,x_2,x_3,I(B{:}C|E))$ that obey \eqref{root}, with $x_1,x_2,x_3\ge0$, form a convex cone, because $(\sum\sqrt{x_i})^2$ is concave and homogeneous of degree one. By Theorem~\ref{pick}, up to a constant, $A(w)$ is a positive mixture of the functions $-1/(t+w)$, $t\ge4$. So for products between $-4$ and $4$ it would be enough to prove \eqref{root}, together with $x_1,x_2,x_3\ge0$, for the one rational function $S(K)=-1/(1+U_KV_K)$ with $|U_KV_K|<1$.
+
+\section{A quantum state that violates the curved law}\label{sec:state}
+\begin{proposition}\label{state} There is a pure state of six parties $A,B,C,D,E,O$ that obeys all instances of strong subadditivity and of monogamy of mutual information, with $I(A{:}D|BE)=I(A{:}D|CE)=I(A{:}D|BCE)=I(B{:}C|E)=0$ and $I(A{:}D|E)=80-48\log_23=3.9218\ldots$ bits. \end{proposition}
+\begin{proof} Let $\mathsf b,\mathsf c,\mathsf e_1,\mathsf e_2$ be independent fair bits, and let the parties hold the classical values
+\[ A=\mathsf b\,\mathsf c,\quad B=\mathsf b,\quad C=\mathsf c+\mathsf e_1,\quad D=(1-\mathsf b)(1-\mathsf c)+\mathsf e_2\ (\text{mod }2),\quad E=(\mathsf e_1,\mathsf e_2) . \]
+Let $O$ purify this mixture. Take $32$ copies, and one absolutely maximally entangled state of four ququarts held by $A,B,E,O$.
+
+\emph{Zero.} Given $E$, one knows $\mathsf c$ from $C$ and $(1-\mathsf b)(1-\mathsf c)$ from $D$. If $\mathsf b=1$, then $D$ is constant given $E$; if $\mathsf b=0$, then $A=0$. So $I(A{:}D|BE)=0$, and likewise with $C$ instead of $B$, and with both. Given $E$, $B$ and $C$ are independent. For the ququarts $D$ is absent and $I(B{:}C|E)=0$.
+
+\emph{Not zero.} Given $E$, the pair $(\mathsf b\mathsf c,(1-\mathsf b)(1-\mathsf c))$ has the values $(1,0)$, $(0,1)$, $(0,0)$ with the probabilities $\frac14,\frac14,\frac12$. So one copy has $I(A{:}D|E)=2\bigl(2-\frac34\log_23\bigr)-\frac32=\frac52-\frac32\log_23$.
+
+\emph{The other inequalities.} All entropies have the form $p+q\log_23$ with rational $p,q$. The program \texttt{state.py} checks $1351$ instances of strong subadditivity and $65$ of monogamy with exact integer arithmetic. For the bits alone one instance of monogamy fails, by $\frac52-\frac32\log_23$ per copy; the ququarts repair it, because $32\,(\frac52-\frac32\log_23)<4$. \end{proof}
+So an inequality $x_E\le F(x_1,x_2,x_3,I(B{:}C|E))$ with $F(0,0,0,0)=0$ never follows from strong subadditivity and monogamy.
+
+\section{What is not shown}
+\begin{itemize}\setlength{\itemsep}{1pt}
+\item Theorem~\ref{T1} is about the limit of fine teeth, in the order: small $\delta$, then large $L$. We give no explicit $\delta_0$, $\Lambda$ or $C$, so the theorem does not say how large $L$ has to be for a violation.
+\item The regions lie on the slice $t=-|x|$, which has null pieces. Each of the sixteen edges is a smooth curve with spacelike separated points, but the parties $A,B,C,D$ themselves are pieces of null planes. We expect the result for the slices $t=-(1-\eta)|x|$ with small $\eta>0$ as well, but we do not prove it here. For thin lenses the step to strictly spacelike slices is made in \cite{C1,En,JR}.
+\item The theorem is about the maximin form. We do not prove that the extremal surfaces near the averaged corner, which we computed numerically for finite $\delta$, are the maximin surfaces. At leading order in $L$ and $\delta$ we have $S(K)\le L\,A(w_K)$ for all products; the opposite inequality is proved for small products and, up to $6\cdot10^{-6}L$, for $w_K=\frac{17}5$.
+\item Whether \eqref{root} holds for all entropies of regions at unequal times is open, already for corners with all parties on both rays.
+\item All statements are at leading order in $G$ and for the vacuum in $D=4$. A corner is a short-distance effect, so the coefficient of the logarithm should be the same in other states, but we do not show this.
+\end{itemize}
+
+\section*{Programs and assistance}
+The programs are in the public repository\\ \url{https://github.com/arhancanli/quantavane-null-corner-entropy}.\\ \texttt{certificate.py}: Lemma~\ref{cert}, with ball arithmetic. \texttt{slice\_scan.py}: the same quantities from the area functional alone, floating point. \texttt{corner.py}: the table of Section~\ref{sec:ten}, and numerical checks of Theorems~\ref{pick} and~\ref{lap}. \texttt{rootlaw.py}: the samples of Section~\ref{sec:root}. \texttt{state.py}: Proposition~\ref{state}, exact arithmetic. \texttt{surfaces.py}: the extremal surfaces with teeth of finite width and with single lenses, floating point. All programs except \texttt{surfaces.py} contain controls, wrong versions that they have to reject; \texttt{surfaces.py} is compared with \eqref{Aw} for straight rays.
+
+AI tools were used for assistance in all parts of this work: finding and writing the proofs, the programs, the literature search, the internal checks and the text. The author takes responsibility for the content. This is a preprint. It has not been peer reviewed, and nobody outside the project has checked it. The proofs have not been formalized in a proof assistant.
+
+\begin{thebibliography}{99}\setlength{\itemsep}{0pt}\small
+\bibitem{BF} N.~Bao, C.~Ferko, Beyond strong subadditivity: holographic entropy inequalities along renormalization group flows, arXiv:2608.25287.
+\bibitem{BNOSSW} N.~Bao, S.~Nezami, H.~Ooguri, B.~Stoica, J.~Sully, M.~Walter, The holographic entropy cone, JHEP 09 (2015) 130, arXiv:1505.07839.
+\bibitem{BM} P.~Bueno, R.~C.~Myers, Corner contributions to holographic entanglement entropy, JHEP 08 (2015) 068, arXiv:1505.07842.
+\bibitem{BMW} P.~Bueno, R.~C.~Myers, W.~Witczak-Krempa, Universality of corner entanglement in conformal field theories, Phys.\ Rev.\ Lett.\ 115 (2015) 021602, arXiv:1505.04804.
+\bibitem{BW} P.~Bueno, W.~Witczak-Krempa, Bounds on corner entanglement in quantum critical states, Phys.\ Rev.\ B 93 (2016) 045131, arXiv:1511.04077.
+\bibitem{C1} A.~Canli, Holographic entropies of regions near a null plane violate a static entropy inequality, preprint (2026), \url{https://github.com/arhancanli/quantavane-hrt-entropy-cone-violation}.
+\bibitem{C2} A.~Canli, Which static entropy inequalities fail for holographic entropies near a null plane?, preprint (2026), \url{https://github.com/arhancanli/quantavane-hrt-inequality-map}.
+\bibitem{C3} A.~Canli, A curved bound for holographic entropies: static states and thin lenses near one light plane, preprint (2026), \url{https://github.com/arhancanli/quantavane-entropy-cone-curved-boundary}.
+\bibitem{CH} H.~Casini, M.~Huerta, Positivity, entanglement entropy, and minimal surfaces, JHEP 11 (2012) 087, arXiv:1203.4007.
+\bibitem{CTT} H.~Casini, E.~Test\'e, G.~Torroba, Modular Hamiltonians on the null plane and the Markov property of the vacuum state, J.\ Phys.\ A 50 (2017) 364001, arXiv:1703.10656.
+\bibitem{Cha} J.~Chandra, Positivity constraints on the dynamics of cusped impurities in CFTs, arXiv:2608.28531.
+\bibitem{CGT} G.~Cuomo, S.~Giombi, L.~Tizzano, Impurities near the light cone, arXiv:2608.03704.
+\bibitem{CD} B.~Czech, X.~Dong, Holographic entropy cone with time dependence in two dimensions, JHEP 10 (2019) 177, arXiv:1905.03787.
+\bibitem{DGO} N.~Drukker, D.~J.~Gross, H.~Ooguri, Wilson loops and minimal surfaces, Phys.\ Rev.\ D 60 (1999) 125006, arXiv:hep-th/9904191.
+\bibitem{En} H.~Ennoura, The vacuum violates holographic entropy inequalities, arXiv:2612.41508.
+\bibitem{HR} J.~Henn, P.~Raman, Positivity properties of scattering amplitudes, JHEP 04 (2025) 150, arXiv:2407.05755.
+\bibitem{HT} T.~Hirata, T.~Takayanagi, AdS/CFT and strong subadditivity of entanglement entropy, JHEP 02 (2007) 042, arXiv:hep-th/0608213.
+\bibitem{HRT} V.~E.~Hubeny, M.~Rangamani, T.~Takayanagi, A covariant holographic entanglement entropy proposal, JHEP 07 (2007) 062, arXiv:0705.0016.
+\bibitem{JR} X.-X.~Ju, E.~Root, Holographic entanglement distinguishes spacetime from space, arXiv:2612.46673.
+\bibitem{Kr} M.~Kruczenski, A note on twist two operators in $N=4$ SYM and Wilson loops in Minkowski signature, JHEP 12 (2002) 024, arXiv:hep-th/0210115.
+\bibitem{LMW1} R.~A.~Lanzetta, I.~Moult, Y.~Wang, Cutting corners: exciting and magical bounds from the cusp bootstrap, arXiv:2609.04041.
+\bibitem{LMW2} R.~A.~Lanzetta, I.~Moult, Y.~Wang, Eye-opening bounds on cusps, arXiv:2609.04302.
+\bibitem{Ro} E.~Root, HRT breaks an RT inequality in AdS$_4$, public repository (December 2026), \url{https://github.com/eli-root/rt-hrt-4d-counterexample}.
+\bibitem{RT} S.~Ryu, T.~Takayanagi, Holographic derivation of entanglement entropy from AdS/CFT, Phys.\ Rev.\ Lett.\ 96 (2006) 181602, arXiv:hep-th/0603001.
+\bibitem{W} A.~C.~Wall, Maximin surfaces, and the strong subadditivity of the covariant holographic entanglement entropy, Class.\ Quantum Grav.\ 31 (2014) 225007, arXiv:1211.3494.
+\end{thebibliography}
+\end{document}
